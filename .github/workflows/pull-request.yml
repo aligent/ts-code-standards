@@ -34,3 +34,6 @@ jobs:
 
       - name: Run Tests
         run: yarn test
+
+      - name: Run Vite+ Checks
+        run: yarn test:vite-plus
