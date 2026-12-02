@@ -5,7 +5,7 @@ Aligent's shared code-quality standard for TypeScript projects, packaged so each
 ## Language
 
 **Standard**:
-The single set of lint rules and formatting conventions Aligent expects in a TypeScript project, independent of which tool enforces it.
+The single set of lint rules, formatting conventions and TypeScript compiler settings Aligent expects in a TypeScript project, independent of which tool enforces it.
 _Avoid_: Ruleset, style guide
 
 **Toolchain**:

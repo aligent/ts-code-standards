@@ -92,6 +92,8 @@ Standard code quality tooling for projects written in TypeScript.
   { "extends": "@aligent/ts-code-standards/tsconfigs-extend" }
   ```
 
+  This config enables [`erasableSyntaxOnly`](https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly), so `tsc` rejects syntax that generates runtime code: `enum` and `const enum`, namespaces containing runtime code, constructor parameter properties, `import x = require()`, and `<T>x` type assertions.
+
 - React project:
 
   ```json
@@ -150,7 +152,7 @@ Where Oxlint cannot run a rule from the standard as written, the Vite+ config us
 
 | Standard rule (ESLint + Prettier)                                  | Vite+ equivalent                                                                                                         | Difference                                                                                                                                                                                |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `no-restricted-syntax`: no TypeScript enums                        | `oxc/no-const-enum`                                                                                                      | **Plain `enum` and `declare enum` are not caught.** Only `const enum` and `declare const enum` are.                                                                                       |
+| `no-restricted-syntax`: no TypeScript enums                        | `oxc/no-const-enum`, plus `erasableSyntaxOnly` in `tsconfigs-extend` (reported by `tsc`, not `vp lint`)                  | **`declare enum` is never caught. Plain `enum` is caught only in projects extending `tsconfigs-extend`.** `const enum` and `declare const enum` are always caught.                        |
 | `eslint-plugin-no-barrel-files`                                    | `oxc/no-barrel-file` (`threshold: 0`) and `no-restricted-exports` (default re-exports)                                   | Catches `export * from`, `export * as ns from` and `export { default } from`. **Named re-exports (`export { x } from`, `export type { T } from`) and import-then-export are not caught.** |
 | `prettier-plugin-organize-imports`: sort imports                   | Oxfmt `sortImports`                                                                                                      | Different sort order: Oxfmt groups imports perfectionist-style rather than following the TypeScript language service.                                                                     |
 | `prettier-plugin-organize-imports`: remove unused imports          | `no-unused-vars`, fixed by `vp lint --fix --fix-suggestions`                                                             | Unused imports are lint errors instead of being silently removed on format.                                                                                                               |
