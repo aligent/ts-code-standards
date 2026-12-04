@@ -19,7 +19,7 @@ const base = [
                 {
                     selector: 'TSEnumDeclaration',
                     message:
-                        'Do not use TypeScript enums. Please use const enums instead. See: https://dev.to/ivanzm123/dont-use-enums-in-typescript-they-are-very-dangerous-57bh for details.',
+                        'Do not use TypeScript enums. Use an `as const` object or a union of literal types instead. See: https://dev.to/ivanzm123/dont-use-enums-in-typescript-they-are-very-dangerous-57bh for details.',
                 },
             ],
             'sort-imports': ['off'],
