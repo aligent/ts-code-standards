@@ -6,6 +6,7 @@
         "declaration": true,
         "declarationMap": true,
         "emitDeclarationOnly": true,
+        "erasableSyntaxOnly": true,
         "forceConsistentCasingInFileNames": true,
         "importHelpers": true,
         "moduleResolution": "bundler",
